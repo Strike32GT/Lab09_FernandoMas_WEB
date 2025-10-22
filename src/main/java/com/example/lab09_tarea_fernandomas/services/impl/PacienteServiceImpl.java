@@ -19,6 +19,9 @@ public class PacienteServiceImpl implements PacienteService {
 
     @Override
     public Paciente registrar(Paciente paciente) {
+        if (paciente.getId()==null){
+            paciente.setId(generarNuevoId());
+        }
         return pacienteRepository.save(paciente);
     }
 
@@ -40,5 +43,27 @@ public class PacienteServiceImpl implements PacienteService {
     @Override
     public List<Paciente> listar() {
         return pacienteRepository.findAll();
+    }
+
+    private Integer generarNuevoId(){
+        List<Paciente> todos=pacienteRepository.findAll();
+
+        if(todos.isEmpty()){
+            return 1;
+        }
+
+        List<Integer> ids=todos.stream()
+                .map(Paciente::getId)
+                .sorted()
+                .toList();
+
+        for(int i=1;i<=ids.size();i++){
+            if (!ids.contains(i)){
+                return i;
+            }
+        }
+
+        return ids.get(ids.size()-1)+1;
+
     }
 }

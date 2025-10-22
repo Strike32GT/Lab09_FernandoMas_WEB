@@ -27,6 +27,19 @@ public class Paciente {
         activo,inactivo
     }
 
+    public Paciente(Integer id, String dni, String nombres, String apellidos, String fechaNacimiento, String sexo, String direccion, String telefono, String correo, Estado estado) {
+        this.id = id;
+        this.dni = dni;
+        this.nombres = nombres;
+        this.apellidos = apellidos;
+        this.fechaNacimiento = fechaNacimiento;
+        this.sexo = sexo;
+        this.direccion = direccion;
+        this.telefono = telefono;
+        this.correo = correo;
+        this.estado = estado;
+    }
+
     public Integer getId() {
         return id;
     }

@@ -14,8 +14,8 @@ fetch('/usuarios/data')
                 <td>${usuario.nombreUsuario}</td>
                 <td>${usuario.rol}</td>
                 <td>
-                    <a href="/usuarios/editar/${usuario.idUsuario}" class="btn-editar">Editar</a>
-                    <button class="btn-eliminar" data-id="${usuario.idUsuario}">Eliminar</button>
+                    <a href="/usuarios/editar/${usuario.id}" class="btn-editar">Editar</a>
+                    <button class="btn-eliminar" data-id="${usuario.id}">Eliminar</button>
                 </td>
             `;
             tbody.appendChild(tr);

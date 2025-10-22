@@ -1,14 +1,14 @@
 // === Obtener el id del paciente desde la URL ===
-const idUsuario = window.location.pathname.split('/').pop();
+const id = window.location.pathname.split('/').pop();
 
 // === Cargar datos del paciente ===
-fetch(`/usuarios/${idUsuario}`)
+fetch(`/usuarios/${id}`)
     .then(response => {
         if (!response.ok) throw new Error("No se pudo obtener al usuario");
         return response.json();
     })
     .then(usuario => {
-        document.getElementById("idUsuario").value = usuario.idUsuario;
+        document.getElementById("id").value = usuario.id;
         document.getElementById("user").value = usuario.nombreUsuario;
         document.getElementById("password").value = usuario.password;
         document.getElementById("rol").value = usuario.rol;
@@ -26,7 +26,7 @@ document.getElementById("form-editar-usuario").addEventListener("submit", async 
     };
 
     try {
-        const response = await fetch(`/usuarios/${idUsuario}`, {
+        const response = await fetch(`/usuarios/${id}`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(usuario)

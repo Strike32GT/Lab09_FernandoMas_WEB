@@ -19,6 +19,9 @@ public class MedicoServiceImpl implements MedicoService {
 
     @Override
     public Medico registrar(Medico medico) {
+        if (medico.getId()==null){
+            medico.setId(generarNuevoId());
+        }
         return medicoRepository.save(medico);
     }
 
@@ -40,5 +43,27 @@ public class MedicoServiceImpl implements MedicoService {
     @Override
     public List<Medico> listar() {
         return medicoRepository.findAll();
+    }
+
+    private Integer generarNuevoId(){
+        List<Medico> todos=medicoRepository.findAll();
+
+        if(todos.isEmpty()){
+            return 1;
+        }
+
+        List<Integer> ids=todos.stream()
+                .map(Medico::getId)
+                .sorted()
+                .toList();
+
+        for(int i=1;i<=ids.size();i++){
+            if (!ids.contains(i)){
+                return i;
+            }
+        }
+
+        return ids.get(ids.size()-1)+1;
+
     }
 }

@@ -19,6 +19,9 @@ public class UsuarioServiceImpl implements UsuarioService {
 
     @Override
     public Usuario registrar(Usuario usuario) {
+        if (usuario.getId()==null){
+            usuario.setId(generarNuevoId());
+        }
         return usuarioRepository.save(usuario);
     }
 
@@ -40,5 +43,28 @@ public class UsuarioServiceImpl implements UsuarioService {
     @Override
     public List<Usuario> listar() {
         return usuarioRepository.findAll();
+    }
+
+
+    private Integer generarNuevoId(){
+        List<Usuario> todos=usuarioRepository.findAll();
+
+        if(todos.isEmpty()){
+            return 1;
+        }
+
+        List<Integer> ids=todos.stream()
+                .map(Usuario::getId)
+                .sorted()
+                .toList();
+
+        for(int i=1;i<=ids.size();i++){
+            if (!ids.contains(i)){
+                return i;
+            }
+        }
+
+        return ids.get(ids.size()-1)+1;
+
     }
 }

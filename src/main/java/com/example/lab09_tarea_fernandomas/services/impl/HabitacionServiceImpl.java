@@ -18,6 +18,9 @@ public class HabitacionServiceImpl implements HabitacionService {
 
     @Override
     public Habitacion registrar(Habitacion habitacion) {
+        if (habitacion.getId()==null){
+            habitacion.setId(generarNuevoId());
+        }
         return habitacionRepository.save(habitacion);
     }
 
@@ -39,6 +42,28 @@ public class HabitacionServiceImpl implements HabitacionService {
     @Override
     public List<Habitacion> listar() {
         return habitacionRepository.findAll();
+    }
+
+    private Integer generarNuevoId(){
+        List<Habitacion> todos=habitacionRepository.findAll();
+
+        if(todos.isEmpty()){
+            return 1;
+        }
+
+        List<Integer> ids=todos.stream()
+                .map(Habitacion::getId)
+                .sorted()
+                .toList();
+
+        for(int i=1;i<=ids.size();i++){
+            if (!ids.contains(i)){
+                return i;
+            }
+        }
+
+        return ids.get(ids.size()-1)+1;
+
     }
 
 }

@@ -14,8 +14,8 @@ fetch('/habitacions/data')
                 <td>${habitacion.tipo}</td>
                 <td>${habitacion.estado}</td>
                 <td>
-                    <a href="/habitacions/editar/${habitacion.idHabitacion}" class="btn-editar">Editar</a>
-                    <button class="btn-eliminar" data-id="${habitacion.idHabitacion}">Eliminar</button>
+                    <a href="/habitacions/editar/${habitacion.id}" class="btn-editar">Editar</a>
+                    <button class="btn-eliminar" data-id="${habitacion.id}">Eliminar</button>
                 </td>
             `;
             tbody.appendChild(tr);

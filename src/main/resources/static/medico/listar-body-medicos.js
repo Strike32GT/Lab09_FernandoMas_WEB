@@ -19,8 +19,8 @@ fetch('/medicos/data')
                 <td>${medico.correo ?? '-'}</td>
                 <td>${medico.estado}</td>
                 <td>
-                    <a href="/medicos/editar/${medico.idMedico}" class="btn-editar">Editar</a>
-                    <button class="btn-eliminar" data-id="${medico.idMedico}">Eliminar</button>
+                    <a href="/medicos/editar/${medico.id}" class="btn-editar">Editar</a>
+                    <button class="btn-eliminar" data-id="${medico.id}">Eliminar</button>
                 </td>
             `;
             tbody.appendChild(tr);
